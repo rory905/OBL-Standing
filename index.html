@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OBL U15 Boys 2026/27 – Standings & Scoreboard</title>
+<style>
+:root{--bg:#f3f4f7;--card:#fff;--ink:#101828;--mute:#667085;--line:#e4e7ec;--navy:#0b1f3a;--accent:#e8112d;--win:#067647;--lose:#b42318;--chip:#eef1f6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.4}
+header{background:var(--navy);color:#fff;border-bottom:4px solid var(--accent)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.hd{padding:22px 0 14px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fb3d1;font-weight:700}
+h1{margin:4px 0 0;font-size:28px;letter-spacing:-.01em}
+.sub{color:#b8c6dd;font-size:14px;margin-top:4px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 0 0;scrollbar-width:thin}
+.tab{appearance:none;border:0;background:transparent;color:#b8c6dd;font:600 14px inherit;font-family:inherit;padding:12px 16px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tab:hover{color:#fff}
+.tab[aria-selected=true]{color:#fff;border-bottom-color:var(--accent)}
+.view-toggle{display:flex;gap:0;margin:18px 0 12px;background:var(--chip);border-radius:8px;padding:3px;width:max-content}
+.vt{appearance:none;border:0;background:transparent;font:600 13px inherit;font-family:inherit;padding:7px 16px;border-radius:6px;cursor:pointer;color:var(--mute)}
+.vt[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.12)}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:900px){.grid.both{grid-template-columns:1.1fr 1fr;align-items:start}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.panel h2{margin:0;padding:14px 16px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.panel h2 span{font-weight:500;letter-spacing:0;text-transform:none;font-size:12px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 8px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:700;background:#fafbfc}
+th:first-child,td:first-child{padding-left:16px;text-align:left;width:34px;color:var(--mute)}
+th.team,td.team{text-align:left;white-space:normal;min-width:190px}
+td.team{font-weight:600}
+tr:last-child td{border-bottom:0}
+tr.lead td.team{box-shadow:inset 3px 0 0 var(--accent)}
+td.pct{font-weight:700}
+.pos{color:var(--win)}.neg{color:var(--lose)}
+.form{display:inline-flex;gap:3px}
+.form i{width:18px;height:18px;border-radius:4px;font:700 10px/18px inherit;font-style:normal;text-align:center;color:#fff}
+.form .W{background:var(--win)}.form .L{background:var(--lose)}
+.wk{padding:12px 16px;background:#fafbfc;border-bottom:1px solid var(--line)}
+.wk b{display:block;font-size:14px}
+.wk small{color:var(--mute);font-size:12px}
+.game{display:grid;grid-template-columns:70px 1fr;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.game:last-child{border-bottom:0}
+.time{font-size:12px;color:var(--mute);font-weight:600;padding-top:2px}
+.time em{display:block;font-style:normal;color:var(--win);font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:2px 0;font-size:14px}
+.row .n{overflow-wrap:anywhere}
+.row .s{font-weight:700;font-variant-numeric:tabular-nums}
+.row.w .n,.row.w .s{font-weight:800}
+.row.l{color:var(--mute)}
+.empty{padding:20px 16px;color:var(--mute);font-size:14px}
+@media(min-width:900px){.grid.both{grid-template-columns:1.1fr 1fr}}
+.mc{display:inline-block;font:700 11px/1 inherit;font-family:inherit;padding:3px 6px;border-radius:999px;margin-top:4px}
+.mc.S{background:#eef1f6;color:#475467}.mc.M{background:#fef0c7;color:#93370d}.mc.L{background:#d1fadf;color:#05603a}.mc.L.lo{background:#fee4e2;color:#b42318}
+td .mc.S,td .mc.M,td .mc.L{min-width:22px;text-align:center}
+.game .time .mc{display:block;width:max-content;font-size:10px}
+.meter{position:relative;width:110px;height:6px;border-radius:3px;margin:0 auto 4px;background:linear-gradient(90deg,#f04438,#fdb022 35%,#d0d5dd 50%,#fdb022 65%,#12b76a)}
+.meter i{position:absolute;top:-4px;width:4px;height:14px;background:var(--ink);border-radius:2px;transform:translateX(-50%)}
+td small{color:var(--mute);font-size:11px}
+.tag{display:inline-block;font:700 12px/1 inherit;font-family:inherit;padding:5px 9px;border-radius:6px}
+.tag.up2{background:#12b76a;color:#fff}.tag.up1{background:#d1fadf;color:#05603a}.tag.upw{background:#ecfdf3;color:#067647}
+.tag.stay{background:#eef1f6;color:#475467}.tag.dnw{background:#fef3f2;color:#b42318}.tag.dn1{background:#fee4e2;color:#b42318}.tag.dn2{background:#f04438;color:#fff}
+.dest{display:block;font-size:11px;color:var(--mute);margin-top:3px}
+.how{padding:14px 16px;border-top:1px solid var(--line);background:#fafbfc;font-size:13px;color:var(--mute)}
+.how .mc{margin:0 2px}
+.pick{display:flex;gap:10px;align-items:center;padding:14px 16px;flex-wrap:wrap}
+.pick select{flex:1;min-width:200px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:600 14px inherit;font-family:inherit;background:#fff}
+.vs{padding:0 16px 16px}
+.vsrow{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:10px;font-weight:600}
+.vsrow .big{font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.gapn{text-align:center;font-size:12px;color:var(--mute);font-weight:500}.gapn b{color:var(--ink);font-size:16px}
+.pbar{height:8px;border-radius:4px;background:#f04438;opacity:.9;overflow:hidden;min-width:90px}
+.pbar i{display:block;height:100%;background:#0b1f3a}
+.pbar.tall{height:14px;border-radius:7px}
+.wltog{display:block;padding:0 16px 12px;font-size:13px;color:var(--mute)}
+.used{margin-top:10px;font-size:12px;color:var(--mute)}
+footer{max-width:1100px;margin:22px auto 40px;padding:0 16px;color:var(--mute);font-size:12px}
+@media(max-width:600px){h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="hd">
+      <div class="eyebrow">Ontario Basketball League</div>
+      <h1>U15 Boys · 2026/27</h1>
+      <div class="sub">Standings &amp; scoreboard · Pools A–H · Updated through Nov 15, 2026 · now with re-rank outlook</div>
+    </div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="view-toggle" id="vt">
+    <button class="vt" data-v="both" aria-pressed="true">Both</button>
+    <button class="vt" data-v="standings" aria-pressed="false">Standings</button>
+    <button class="vt" data-v="scores" aria-pressed="false">Scoreboard</button>
+    <button class="vt" data-v="rerank" aria-pressed="false">Re-rank outlook</button>
+    <button class="vt" data-v="matchups" aria-pressed="false">Matchup odds</button>
+  </div>
+  <div id="content"></div>
+</main>
+<footer>Standings are calculated from the final scores in the OBL schedule sheet and ranked by winning percentage, then point differential, then points for (tie-break order is an assumption, not an OBA rule). The re-rank outlook is an unofficial estimate modelled on margin of victory; the OBA decides actual pool moves. PF/PA = points for/against. Snapshot of the sheet; not live.</footer>
+
+<script>
+const W1 = (d,l,a) => ({date:d,loc:l,addr:a});
+const POOLS = {
+A:{wk:[{date:"Sunday, November 15, 2026",loc:"George Brown College – Casa Loma Campus, Building C, Lower level",addr:"160 Kendal Ave, Toronto, ON",g:[
+["9:00 AM","U15 SBA Premier Team Blue",70,78,"EY Eagles - U15 Boys - Veira"],
+["10:30 AM","Durham Rising Suns",49,72,"U15 Soldiers"],
+["12:00 PM","ONL U15 Boys - Gallaza",36,59,"U15 GBA HENRY"],
+["1:30 PM","CKATT 2K12 - We>Me - RJ",52,34,"U15 SBA Premier Team Blue"],
+["3:00 PM","U15 Soldiers",79,55,"ONL U15 Boys - Gallaza"],
+["4:30 PM","EY Eagles - U15 Boys - Veira",63,52,"Durham Rising Suns"],
+["6:00 PM","U15 GBA HENRY",52,63,"CKATT 2K12 - We>Me - RJ"]]}]},
+B:{wk:[{date:"Saturday, November 14, 2026",loc:"Brampton Soccer Centre – Court 3",addr:"1495 Sandalwood Pkwy E, Brampton, ON",g:[
+["9:00 AM","Eurostep U15 - Luka",87,26,"U15 SBA Team Arthurs"],
+["10:30 AM","Guelph Knights U15 Boys Gold",54,45,"17 IGNITE - Red"],
+["12:00 PM","KW Viper U15 Boys Mannarelli",55,71,"RWI Kings"],
+["1:30 PM","Jaxx City U15- Team Black",45,64,"Eurostep U15 - Luka"],
+["3:00 PM","U15 SBA Team Arthurs",35,91,"Guelph Knights U15 Boys Gold"],
+["4:30 PM","17 IGNITE - Red",32,83,"KW Viper U15 Boys Mannarelli"],
+["6:00 PM","RWI Kings",64,74,"Jaxx City U15- Team Black"]]}]},
+C:{wk:[{date:"Sunday, November 15, 2026",loc:"Brampton Soccer Centre – Court 3",addr:"1495 Sandalwood Pkwy E, Brampton, ON",g:[
+["9:00 AM","Brampton Warriors U15B - Singh",59,61,"Wildhawk U15 Boys"],
+["10:30 AM","TTT U15 Boys - Clarke",53,27,"Jaxx City U15 Team Green"],
+["12:00 PM","BALL905 CST U15",39,45,"Kingston Impact- Dzierniejko"],
+["1:30 PM","Wildhawk U15 Boys",40,53,"TTT U15 Boys - Clarke"],
+["3:00 PM","Kingston Impact- Dzierniejko",44,63,"Brampton Warriors U15B - Singh"],
+["4:30 PM","Jaxx City U15 Team Green",35,47,"BALL905 CST U15"]]}]},
+D:{wk:[{date:"Saturday, November 14, 2026",loc:"Major Refridgeration Peach King Centre – Court A",addr:"162 Livingston Ave, Grimsby, ON",g:[
+["9:00 AM","Burlington Force U15 Boys (Camaya)",57,40,"NT Huskies U15 Boys - Gross"],
+["10:30 AM","Etobicoke Thunder U15 Boys Akelaitis",26,48,"U15 GBA COLLINGTON"],
+["12:00 PM","NT Huskies U15 Boys - Gross",41,50,"Vaughan Panthers U15 Boys - Coach Curtis"],
+["1:30 PM","MUMBA ELITE U15B - VARNAN",65,39,"Etobicoke Thunder U15 Boys Akelaitis"],
+["3:00 PM","U15 GBA COLLINGTON",46,67,"Burlington Force U15 Boys (Camaya)"],
+["4:30 PM","Vaughan Panthers U15 Boys - Coach Curtis",42,49,"MUMBA ELITE U15B - VARNAN"]]}]},
+E:{wk:[{date:"Sunday, November 15, 2026",loc:"Ontario Tech Campus Recreation and Wellness Centre – Gym 1",addr:"21 Avenue of Champions, Oshawa, ON",g:[
+["9:00 AM","Eastern Earthquakes",71,42,"Eagles Basketball Club"],
+["10:30 AM","CKATT 2K12 - Zippy",37,69,"GTA Mavericks U15"],
+["12:00 PM","Sudbury Storm - U15 Boys - Coach Derrick 2026-27",64,44,"Ontario Elite"],
+["1:30 PM","GTA Mavericks U15",66,52,"Eastern Earthquakes"],
+["3:00 PM","Eagles Basketball Club",33,77,"Sudbury Storm - U15 Boys - Coach Derrick 2026-27"],
+["4:30 PM","Ontario Elite",74,61,"CKATT 2K12 - Zippy"]]}]},
+F:{wk:[{date:"Sunday, November 15, 2026",loc:"Bishop Reding CSS Milton – Gym 1",addr:"1120 Main St E, Milton, ON",g:[
+["9:00 AM","KW Viper U15 Boys Thomas",32,62,"Ancaster Magic U15 Boys Hall"],
+["10:30 AM","London Gold Medal U15 Boys - Campbell",46,55,"Burloak Elite Nate U15"],
+["12:00 PM","Toronto Lords U15-Vu",53,58,"KW Viper U15 Boys Thomas"],
+["1:30 PM","Burloak Elite Nate U15",67,40,"Barrie Royals U15 Boys - Oster"],
+["3:00 PM","Ancaster Magic U15 Boys Hall",38,57,"London Gold Medal U15 Boys - Campbell"],
+["4:30 PM","Barrie Royals U15 Boys - Oster",55,51,"Toronto Lords U15-Vu"]]}]},
+G:{wk:[{date:"Sunday, November 15, 2026",loc:"Ontario Tech Campus Recreation and Wellness Centre – Gym 2",addr:"21 Avenue of Champions, Oshawa, ON",g:[
+["9:00 AM","Burlington Force U15 Boys (Miller)",83,42,"Etobicoke Thunder U15 Boys Cliff"],
+["10:30 AM","Orangeville Bears",57,18,"Kingston Impact- Lambert"],
+["12:00 PM","Brantford CYO Hawks - U15 - Haynes",38,42,"OSS Rising Stars - Coach Jones - U15 Boys"],
+["1:30 PM","Etobicoke Thunder U15 Boys Cliff",44,68,"JCC Warriors - U15 North Blue"],
+["3:00 PM","OSS Rising Stars - Coach Jones - U15 Boys",49,54,"Orangeville Bears"],
+["4:30 PM","Kingston Impact- Lambert",37,48,"Burlington Force U15 Boys (Miller)"],
+["6:00 PM","JCC Warriors - U15 North Blue",40,45,"Brantford CYO Hawks - U15 - Haynes"]]}]}
+,H:{wk:[{date:"Sunday, November 15, 2026",loc:"Brampton Soccer Centre – Court 2",addr:"1495 Sandalwood Pkwy E, Brampton, ON",g:[
+["9:00 AM","JCC Warriors - U15 South",49,36,"Jr. Gryphons U15 Boys Kwofie"],
+["10:30 AM","Chatham Kent Wildcats - U15 Boys - Hadden",48,82,"U15 GBA KEN"],
+["12:00 PM","Top Tier U15 - Pavao",73,28,"MILTON STAGS GOLD U15 BOYS - COLIN"],
+["1:30 PM","IEM Aurora BU15",39,42,"JCC Warriors - U15 South"],
+["3:00 PM","Jr. Gryphons U15 Boys Kwofie",50,70,"Chatham Kent Wildcats - U15 Boys - Hadden"],
+["4:30 PM","U15 GBA KEN",31,50,"Top Tier U15 - Pavao"],
+["6:00 PM","MILTON STAGS GOLD U15 BOYS - COLIN",32,62,"IEM Aurora BU15"]]}]}
+};
+
+/* ---- Margin-of-victory re-rank model (editable) ---- */
+const CLASS_PTS = {S:1, M:2, L:3};          // points per game: small / medium / large margin
+const CLASS_NAME = {S:"Small", M:"Medium", L:"Large"};
+const marginClass = m => m > 20 ? "L" : m > 10 ? "M" : "S";   // 1-10 small, 11-20 medium, 21+ large
+const REGEN_AT = 6;                          // teams are re-ranked after game 6 of 12
+const TIERS = [                               // average points per game -> outlook
+  {min: 2.5,  mv: 2,  cls:"up2", label:"Move up 2 pools"},
+  {min: 1.5,  mv: 1,  cls:"up1", label:"Move up 1 pool"},
+  {min: 1.0,  mv: 0,  cls:"upw", label:"Leaning up"},
+  {min: -0.99,mv: 0,  cls:"stay",label:"Stay"},
+  {min: -1.49,mv: 0,  cls:"dnw", label:"Leaning down"},
+  {min: -2.49,mv:-1,  cls:"dn1", label:"Move down 1 pool"},
+  {min: -99,  mv:-2,  cls:"dn2", label:"Move down 2 pools"}
+];
+const outlook = t => { const avg = t.gp ? t.score/t.gp : 0; return {avg, ...TIERS.find(x => avg >= x.min)}; };
+const poolKeys = () => Object.keys(POOLS);
+const targetPool = (k, mv) => String.fromCharCode(65 + Math.max(0, k.charCodeAt(0) - 65 - mv));
+
+/* ---- Win-probability model ----
+   Opponent-adjusted rating per team from capped margins (|margin| capped at 20, as in the OBA tie-break),
+   shrunk toward 0 with PRIOR_GAMES of prior evidence. P(win) = Phi(rating gap / sigma), where sigma
+   combines single-game noise with uncertainty in both ratings. No home-court adjustment. */
+const MARGIN_CAP = 20, PRIOR_GAMES = 4, GAME_SD = 14;
+let useWL = true;   // include Coalition League Winter League results in the ratings
+/* Coalition League Winter League U15 Boys (2012) results to Nov 29, 2026: [team, team, score, score].
+   Teams that also play in OBL pools use their OBL name so both leagues link up; others are Winter League only. */
+const WL_GAMES = [["Locked In Sports - Black","Union Elite - Bam (2013)",85,60],["Jaxx City U15- Team Black","Rising Suns - Phenom",36,67],["17 IGNITE - Red","West Hill Warriors - Coach John",57,71],["Jaxx City U15- Team Black","Locked In Sports - Black",47,83],["Rising Suns - Phenom","Union Elite - Bam (2013)",48,52],["West Hill Warriors - Coach John","MUMBA ELITE U15B - VARNAN",76,58],["SBA Premier Maragh","17 IGNITE - Red",67,35],["Up North United ( Black )","K9 Elite White",44,51],["Up North United ( Black )","SBA Premier Maragh",67,66],["Union Elite - Mark/Al","MUMBA ELITE U15B - VARNAN",61,48],["K9 Elite White","Union Elite - Mark/Al",62,31],["Wiggins Elite","KW Viper U15 Boys Mannarelli",42,78],["Ancaster Magic","KW Viper U15 Boys Mannarelli",43,64],["Eurostep U15 - Luka","Wiggins Elite",74,68],["Eurostep U15 - Luka","Ancaster Magic",72,29],["Fundamentals First Basketball","Monarchs - Krzywicki",41,87],["SB Elite","TTT U15 Boys - Clarke",65,68],["Locked In Sports - Grey","Eastern Earthquakes",45,75],["NT Huskies U15 Boys - Gross","Ball4Life",38,52],["Up North United ( White )","Lead2greatness",67,37],["City Above Elite North","Code Sports Academy",53,33],["NT Huskies U15 Boys - Gross","Locked In Sports - Grey",65,44],["Ball4Life","Eastern Earthquakes",69,49],["Code Sports Academy","Belleville Spirits - Michell",56,85],["Lead2greatness","Born 2 Stand Out - Abdi",50,34],["Up North United ( White )","City Above Elite North",64,60],["Born 2 Stand Out - Abdi","Belleville Spirits - Michell",52,49],["Top Tier U15 - Pavao","Vaughan Panthers U15 Boys - Coach Curtis",56,52],["Ancaster Blitz - Moretuzzo","Druva Prep",36,67],["FIRST STEP ELITE","LIFT Basketball - Muki",40,64],["Kings Court Basketball","Team Sanctuary - Joey",39,42],["Top Tier U15 - Pavao","Ancaster Blitz - Moretuzzo",84,46],["Vaughan Panthers U15 Boys - Coach Curtis","Druva Prep",38,51],["Burlington Force U15 Boys (Camaya)","FIRST STEP ELITE",80,50],["Blessed Sacrament Yellow Jackets -Yellow","Kings Court Basketball",59,74],["Team Sanctuary - Joey","LIFT Basketball - Muki",53,68],["Blessed Sacrament Yellow Jackets -Yellow","Burlington Force U15 Boys (Camaya)",41,102],["Next Man Up","Jaxx City U15 Team Green",53,48],["IEM Spartans King City - Haly","Toronto Lords U15-Vu",36,35],["U15 GBA HENRY","IEM Spartans King City - Haly",49,38],["Jaxx City U15 Team Green","Toronto Lords U15-Vu",34,44],["U15 GBA HENRY","Next Man Up",55,47],["Toronto Phantoms","Roman Jets",50,75],["Defenders Basketball - GOLD","Toronto Phantoms",80,33],["JCC Warriors - U15 South","Roman Jets",49,67],["Defenders Basketball - GOLD","Next Man Up",80,32],["Lightning Basketball Academy - Quincy","YASO Black",72,54],["KW Viper U15 Boys Thomas","LIFT Basketball - Rob",34,56],["All-In U15","Burlington Force U15 Boys (Miller)",37,58],["Underdog Elite","Burloak Elite Nate U15",42,89],["KW Viper U15 Boys Thomas","Lightning Basketball Academy - Quincy",32,85],["LIFT Basketball - Rob","YASO Black",70,60],["All-In U15","Underdog Elite",76,35],["Burlington Force U15 Boys (Miller)","Burloak Elite Nate U15",66,64],["GTA Mavericks U15","Blessed Sacrament Yellow Jackets - Black",57,41],["U15 GBA COLLINGTON","Time 2 Hoop",55,63],["JCC Warriors - U15 North Blue","Defenders Basketball - GREY",44,59],["Barrie Buccaneers D&K","NO LIMIT",59,56],["U15 GBA COLLINGTON","M & R Basketball",71,43],["Defenders Basketball - GREY","Barrie Buccaneers D&K",65,59],["Time 2 Hoop","TSA - Team Teal",52,39],["JCC Warriors - U15 North Blue","SBA Blues Scott",56,44],["Barrie Royals - Team Spray","NO LIMIT",51,57],["M & R Basketball","RedDot Basketball - Vance",32,38],["Brampton Elite","CKATT 2K12 - Zippy",52,45],["RWI Kings","Etobicoke Thunder U15 Boys Cliff",41,56],["Game6 Lions - Daniel","Nexus Wolves",59,77],["London Ramblers Kaniki","Brampton Warriors - Senior",26,68],["The Ball Chamber","Vaughan Panthers Coach John",49,57],["ImPowerful Athletics","YASO West",38,40],["RWI Kings","Brampton Elite",39,64],["Etobicoke Thunder U15 Boys Cliff","CKATT 2K12 - Zippy",41,72],["Nexus Wolves","Brampton Warriors - Senior",53,51],["Game6 Lions - Daniel","London Ramblers Kaniki",49,30],["ImPowerful Athletics","Vaughan Panthers Coach John",52,41],["YASO West","The Ball Chamber",46,56],["Motion Kings Durham","IEM Aurora BU15",56,76],["Up Top Hoops","City Hoops",54,52],["IEM Aurora BU15","Up Top Hoops",58,41],["Peterborough Power- SUMMERS","RedDot Basketball - Desmond",44,41],["Motion Kings Durham","Peterborough Power- SUMMERS",63,59],["RedDot Basketball - Desmond","City Hoops",56,51],["Rising Suns","JCC Warriors - North White",30,65],["Barrie Buccaneers - Arod","GBA - Justin",55,70],["GBA - Justin","JCC Warriors - North White",66,54],["Barrie Buccaneers - Arod","Rising Suns",81,62],["Ancaster Blitz - Chabot","MILTON STAGS GOLD U15 BOYS - COLIN",27,62],["Wynn Basketball","Maple Basketball",60,40],["Wynn Basketball","Ancaster Blitz - Chabot",67,45],["Maple Basketball","MILTON STAGS GOLD U15 BOYS - COLIN",56,64],["Niagara Splash Basketball #1","Monarchs - Antonio**",28,40],["Halton Hills United","Sauga City Kings",52,42],["Built On Ambition","Niagara Splash Basketball #1",83,21],["PDM Gold","Monarchs - Antonio**",39,61],["MUMBA ELITE - Noori","Collingwood Trailblazers",52,22],["North Toronto Huskies - Hough","TSA TEAM BLACK McPherson",48,41],["Oshawa Commanders","Momentum - Trey",25,52],["Gladiators - Coach Wally/Daniel","Born 2 Stand Out - Mohamad",36,36],["IEM Spartans East Gwillimbury - Medina","Belleville Spirits - Meeks",43,51],["YNBA Avengers Blue","MUMBA ELITE - Noori",3,56],["Momentum - Trey","Collingwood Trailblazers",49,30],["Oshawa Commanders","YNBA Avengers Blue",31,53],["Belleville Spirits - Meeks","Gladiators - Coach Wally/Daniel",34,47],["Eagles Basketball Club","Clutch Points",58,63],["Druva Prep Blue","Oakville Panthers",52,65],["Monarchs - Stewart","Toronto Triple Threat Jakovic",29,44],["MILTON STAGS WHITE - MIKE R","Burloak Elite Devon",41,43],["Top Tier - Johnson","Peel Outlaws- Bryan",65,41],["Brampton Warriors - Reolalas","United Elite Basketball Club - Tommy",37,45],["Druva Prep Blue","Eagles Basketball Club",51,50],["Oakville Panthers","Clutch Points",60,56],["MILTON STAGS WHITE - MIKE R","Top Tier - Johnson",77,78],["Burloak Elite Devon","Peel Outlaws- Bryan",49,54],["Brampton Warriors - Reolalas","Toronto Triple Threat Jakovic",39,63],["United Elite Basketball Club - Tommy","Monarchs - Stewart",60,42],["IEM Spartans Bradford - Marghetis","CBA",49,28],["Eurostep - Jadranko","Northern Kings - Abrams",61,59],["CBA","Kid Ballers",70,65],["U15 SBA Team Arthurs","Momentum - Cobey",52,37],["Thornhill Thunder - Blue","The North Basketball",75,20],["Golden Eagles Academy","Oakville Venom",52,44],["AEG","Ruff Ryderz Basketball",36,54],["AEG","Golden Eagles Academy",55,34],["Ruff Ryderz Basketball","Oakville Venom",99,50],["Game6 Lions - Baldeep","Eurostep - Carl",29,66],["K9 Elite Black","Lightning Basketball Academy - Bryan",51,40],["Hamilton Celtics","Eurostep - Carl",74,29],["Lightning Basketball Academy - Bryan","Game6 Lions - Baldeep",48,46],["K9 Elite Black","Niagara Splash Basketball #2",70,29]];
+const WL_MATCHES = {"CKATT 2012 - We>Me": "CKATT 2K12 - We>Me - RJ", "GBA - Henry": "U15 GBA HENRY", "KW Vipers Mannarelli": "KW Viper U15 Boys Mannarelli", "JAXX CITY ELITE - BLACK": "Jaxx City U15- Team Black", "RWI Kings": "RWI Kings", "Eurostep - Luka": "Eurostep U15 - Luka", "17 Ignite - Red": "17 IGNITE - Red", "SBA Blues Arthurs": "U15 SBA Team Arthurs", "Toronto Triple Threat Clarke": "TTT U15 Boys - Clarke", "JAXX CITY ELITE - GREEN": "Jaxx City U15 Team Green", "GBA - Collington": "U15 GBA COLLINGTON", "Burlington Force Camaya": "Burlington Force U15 Boys (Camaya)", "Vaughan Panthers - Coach Curtis": "Vaughan Panthers U15 Boys - Coach Curtis", "North Toronto Huskies - Gross": "NT Huskies U15 Boys - Gross", "MUMBA ELITE - Varnan": "MUMBA ELITE U15B - VARNAN", "GTA Mavericks": "GTA Mavericks U15", "CKATT 2012 - Zippy": "CKATT 2K12 - Zippy", "Eagles Basketball Club": "Eagles Basketball Club", "Eastern Earthquakes Sam": "Eastern Earthquakes", "Burloak Elite Nate": "Burloak Elite Nate U15", "KW Vipers Thomas": "KW Viper U15 Boys Thomas", "Toronto Lords": "Toronto Lords U15-Vu", "Burlington Force Miller": "Burlington Force U15 Boys (Miller)", "Etobicoke Thunder - Cliff": "Etobicoke Thunder U15 Boys Cliff", "JCC Warriors - North Blue": "JCC Warriors - U15 North Blue", "IEM Spartans Aurora - Cornwall": "IEM Aurora BU15", "Top Tier - Pavao": "Top Tier U15 - Pavao", "MILTON STAGS GOLD - COLIN": "MILTON STAGS GOLD U15 BOYS - COLIN", "JCC Warriors South": "JCC Warriors - U15 South"};
+const _rc = {};
+function ratings(){
+  if (_rc[useWL]) return _rc[useWL];
+  const games = [];
+  Object.values(POOLS).forEach(p => p.wk.forEach(w => w.g.forEach(([t,h,hs,as,a]) =>
+    games.push([h, a, Math.max(-MARGIN_CAP, Math.min(MARGIN_CAP, hs-as)), 0]))));
+  if (useWL) WL_GAMES.forEach(([x,y,sx,sy]) => games.push([y, x, Math.max(-MARGIN_CAP, Math.min(MARGIN_CAP, sy-sx)), 1]));
+  const teams = [...new Set(games.flatMap(g => [g[0], g[1]]))], r = {}, gp = {}, wl = {};
+  teams.forEach(t => { r[t] = 0; gp[t] = 0; wl[t] = 0; });
+  games.forEach(g => { gp[g[0]]++; gp[g[1]]++; if (g[3]) { wl[g[0]]++; wl[g[1]]++; } });
+  for (let i = 0; i < 300; i++) {
+    const nr = {};
+    teams.forEach(t => {
+      let sum = 0;
+      games.forEach(([h,a,m]) => { if (h===t) sum += m + r[a]; if (a===t) sum += -m + r[h]; });
+      nr[t] = sum / (gp[t] + PRIOR_GAMES);
+    });
+    Object.assign(r, nr);
+  }
+  return (_rc[useWL] = {r, gp, wl});
+}
+function erf(x){ const t = 1/(1+0.3275911*Math.abs(x)), y = 1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x); return x>=0?y:-y; }
+const Phi = z => 0.5*(1+erf(z/Math.SQRT2));
+function matchup(k, a, b){
+  const {r, gp} = ratings();
+  const gap = r[a] - r[b];
+  const sd = GAME_SD * Math.sqrt(1 + 1/(gp[a]+PRIOR_GAMES) + 1/(gp[b]+PRIOR_GAMES));
+  return {pa: Phi(gap/sd), gap, ra:r[a], rb:r[b]};
+}
+function unplayedPairs(k){
+  const teams = standings(POOLS[k]).map(t => t.n), played = new Set();
+  POOLS[k].wk.forEach(w => w.g.forEach(g => played.add([g[1],g[4]].sort().join("|"))));
+  const out = [];
+  for (let i=0;i<teams.length;i++) for (let j=i+1;j<teams.length;j++)
+    if (!played.has([teams[i],teams[j]].sort().join("|"))) out.push([teams[i], teams[j]]);
+  return out;
+}
+const sel = {};
+function used(t){
+  const R = ratings(), total = R.gp[t] || 0, w = R.wl[t] || 0;
+  return `${total-w} OBL${useWL ? ' + '+w+' Winter League' : ''}`;
+}
+function matchupsHTML(k){
+  const teams = standings(POOLS[k]).map(t => t.n);
+  if (!sel[k]) sel[k] = [teams[0], teams[1]];
+  const [a,b] = sel[k], m = matchup(k, a, b);
+  const opts = v => teams.map(t => `<option ${t===v?'selected':''} value="${esc(t)}">${esc(t)}</option>`).join("");
+  const pa = Math.round(m.pa*100), pb = 100-pa;
+  const pairs = unplayedPairs(k).map(([x,y]) => ({x, y, ...matchup(k,x,y)}))
+    .sort((u,v) => Math.abs(u.pa-.5) - Math.abs(v.pa-.5));
+  const prow = pairs.map(q => { const px = Math.round(q.pa*100);
+    return `<tr><td class="team">${esc(q.x)}</td><td class="pct ${px>=50?'pos':''}">${px}%</td>
+      <td><div class="pbar"><i style="width:${px}%"></i></div></td>
+      <td class="pct ${px<50?'pos':''}">${100-px}%</td><td class="team">${esc(q.y)}</td></tr>`; }).join("");
+  const played = standings(POOLS[k]).length*(standings(POOLS[k]).length-1)/2 - pairs.length;
+  return `<section class="panel"><h2>Pool ${k} head-to-head probability <span>${pairs.length} pairings not yet played</span></h2>
+    <div class="pick"><select id="sa">${opts(a)}</select><b>vs</b><select id="sb">${opts(b)}</select></div>
+    <label class="wltog"><input type="checkbox" id="wl" ${useWL?'checked':''}> Include Coalition League Winter League results (${WL_GAMES.length} games to Nov 29)</label>
+    <div class="vs">${a===b ? '<div class="empty">Pick two different teams.</div>' : `
+      <div class="vsrow"><div><div class="big">${pa}%</div><div>${esc(a)}</div></div><div class="gapn">Expected margin<br><b>${m.gap>=0?'+':''}${m.gap.toFixed(1)}</b> for ${esc(m.gap>=0?a:b)}</div><div style="text-align:right"><div class="big">${pb}%</div><div>${esc(b)}</div></div></div>
+      <div class="pbar tall"><i style="width:${pa}%"></i></div>
+      <div class="used">Games used: ${esc(a)} · ${used(a)} &nbsp;|&nbsp; ${esc(b)} · ${used(b)}</div>`}
+    </div>
+    <h2 style="border-top:1px solid var(--line)">All unplayed pairings in Pool ${k} <span>closest first</span></h2>
+    <div class="scroll"><table><tbody>${prow || '<tr><td class="empty">Every pairing has been played.</td></tr>'}</tbody></table></div>
+    <div class="how"><b>How it works.</b> Each team gets an opponent-adjusted rating from its game margins (each margin capped at ±${MARGIN_CAP}, as in the OBA tie-break rules) and shrunk toward average as if it had ${PRIOR_GAMES} extra average games, since each team has only played ${Math.max(...standings(POOLS[k]).map(t=>t.gp))} OBL games so far. ${useWL ? 'Coalition League Winter League games ('+WL_GAMES.length+' to Nov 29) are counted the same as OBL games and link teams across leagues; '+Object.keys(WL_MATCHES).length+' Winter League teams were matched to OBL teams by name and coach, and the rest only serve as opponents.' : 'Winter League results are switched off.'} The win chance is a normal curve on the rating gap, with ${GAME_SD}-point game-to-game noise widened for rating uncertainty. No home-court edge is assumed. Treat it as a rough guide: with this few games, anything between 40% and 60% is close to a coin flip.</div></section>`;
+}
+
+function standings(pool){
+  const t = {};
+  const get = n => t[n] || (t[n] = {n, w:0, l:0, pf:0, pa:0, form:[], c:{WS:0,WM:0,WL:0,LS:0,LM:0,LL:0}, score:0});
+  pool.wk.forEach(wk => wk.g.forEach(([time,h,hs,as,a]) => {
+    const H = get(h), A = get(a);
+    H.pf += hs; H.pa += as; A.pf += as; A.pa += hs;
+    const cl = marginClass(Math.abs(hs-as)), pts = CLASS_PTS[cl];
+    const win = hs > as ? H : A, lose = hs > as ? A : H;
+    win.w++; lose.l++; win.form.push("W"); lose.form.push("L");
+    win.c["W"+cl]++; lose.c["L"+cl]++; win.score += pts; lose.score -= pts;
+  }));
+  return Object.values(t).map(x => ({...x, gp:x.w+x.l, pct:(x.w+x.l)?x.w/(x.w+x.l):0, diff:x.pf-x.pa}))
+    .sort((a,b) => b.pct-a.pct || b.diff-a.diff || b.pf-a.pf || a.n.localeCompare(b.n));
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtPct = p => p === 1 ? "1.000" : p.toFixed(3).replace(/^0/, "");
+const sgn = n => n > 0 ? "+" + n : String(n);
+
+function standingsHTML(k){
+  const rows = standings(POOLS[k]).map((t,i) => `<tr class="${i===0?'lead':''}">
+    <td>${i+1}</td><td class="team">${esc(t.n)}</td><td>${t.gp}</td><td>${t.w}</td><td>${t.l}</td>
+    <td class="pct">${fmtPct(t.pct)}</td><td>${t.pf}</td><td>${t.pa}</td>
+    <td class="${t.diff>0?'pos':t.diff<0?'neg':''}">${sgn(t.diff)}</td>
+    <td><span class="form">${t.form.map(f=>`<i class="${f}">${f}</i>`).join("")}</span></td></tr>`).join("");
+  return `<section class="panel"><h2>Pool ${k} standings <span>${standings(POOLS[k]).length} teams</span></h2>
+  <div class="scroll"><table><thead><tr><th>#</th><th class="team">Team</th><th>GP</th><th>W</th><th>L</th><th>PCT</th><th>PF</th><th>PA</th><th>DIFF</th><th>Form</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+}
+function rerankHTML(k){
+  const list = standings(POOLS[k]);
+  const rows = list.map(t => {
+    const o = outlook(t), c = t.c, pos = Math.max(0, Math.min(100, (o.avg + 3) / 6 * 100));
+    const dest = o.mv ? `<span class="dest">→ Pool ${targetPool(k, o.mv)}${(o.mv>0 && k==='A') ? ' (top)' : ''}</span>` : "";
+    return `<tr><td class="team">${esc(t.n)}</td><td>${t.w}-${t.l}</td>
+      <td><span class="mc S">${c.WS}</span> <span class="mc M">${c.WM}</span> <span class="mc L">${c.WL}</span></td>
+      <td><span class="mc S">${c.LS}</span> <span class="mc M">${c.LM}</span> <span class="mc L lo">${c.LL}</span></td>
+      <td class="pct">${t.score>0?'+':''}${t.score}</td>
+      <td><div class="meter"><i style="left:${pos}%"></i></div><small>${o.avg>0?'+':''}${o.avg.toFixed(2)}/gm</small></td>
+      <td><span class="tag ${o.cls}">${o.label}</span>${dest}</td></tr>`;
+  }).join("");
+  const gp = Math.max(...list.map(t=>t.gp));
+  return `<section class="panel"><h2>Pool ${k} re-rank outlook <span>${gp} of ${REGEN_AT} games before re-rank · provisional</span></h2>
+  <div class="scroll"><table><thead><tr><th class="team">Team</th><th>Rec</th><th title="Wins by Small / Medium / Large margin">Wins S·M·L</th><th title="Losses by Small / Medium / Large margin">Losses S·M·L</th><th>Pts</th><th>Margin index</th><th>Outlook</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div class="how"><b>How it works.</b> Each game is classed by margin: <span class="mc S">Small 1–10</span> <span class="mc M">Medium 11–20</span> <span class="mc L">Large 21+</span>. A win earns +1 / +2 / +3 and a loss costs −1 / −2 / −3. Points are averaged per game and mapped to an outlook: avg ≥ +2.5 move up 2 pools, ≥ +1.5 up 1, ≤ −1.5 down 1, ≤ −2.5 down 2. Outlooks are provisional until each team has played ${REGEN_AT} games (re-rank point); then pools are re-aligned for games 7–12.</div></section>`;
+}
+function scoresHTML(k){
+  const p = POOLS[k];
+  const body = p.wk.map((wk,i) => `<div class="wk"><b>${esc(wk.date)}</b><small>${esc(wk.loc)} · ${esc(wk.addr)}</small></div>` +
+    wk.g.map(([time,h,hs,as,a]) => `<div class="game"><div class="time">${time}<em>Final</em><span class="mc ${marginClass(Math.abs(hs-as))}">${CLASS_NAME[marginClass(Math.abs(hs-as))]} · ${Math.abs(hs-as)}</span></div><div>
+      <div class="row ${hs>as?'w':'l'}"><span class="n">${esc(h)}</span><span class="s">${hs}</span></div>
+      <div class="row ${as>hs?'w':'l'}"><span class="n">${esc(a)}</span><span class="s">${as}</span></div></div></div>`).join("")).join("");
+  const n = p.wk.reduce((s,w)=>s+w.g.length,0);
+  return `<section class="panel"><h2>Pool ${k} scoreboard <span>${n} games played</span></h2>${body}</section>`;
+}
+
+let cur = "A", view = "both";
+try { cur = localStorage.getItem("obl-pool") || "A"; if (!POOLS[cur]) cur = "A"; } catch(e){}
+function hashPool(){ const h = location.hash.replace("#pool-","").toUpperCase(); if (POOLS[h]) cur = h; }
+hashPool();
+
+function render(){
+  document.getElementById("tabs").innerHTML = Object.keys(POOLS).map(k =>
+    `<button class="tab" role="tab" aria-selected="${k===cur}" data-k="${k}">Pool ${k}</button>`).join("");
+  const parts = [];
+  if (view === "matchups") parts.push(matchupsHTML(cur));
+  else if (view === "rerank") parts.push(standingsHTML(cur), rerankHTML(cur));
+  else {
+    if (view !== "scores") parts.push(standingsHTML(cur));
+    if (view !== "standings") parts.push(scoresHTML(cur));
+  }
+  document.getElementById("content").innerHTML = `<div class="grid ${view==='both'?'both':''}">${parts.join("")}</div>`;
+  document.querySelectorAll(".vt").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === view));
+}
+document.getElementById("tabs").addEventListener("click", e => {
+  const b = e.target.closest(".tab"); if (!b) return;
+  cur = b.dataset.k; try { localStorage.setItem("obl-pool", cur); } catch(e){}
+  location.hash = "pool-" + cur.toLowerCase(); render();
+});
+document.getElementById("content").addEventListener("change", e => {
+  if (e.target.id === "wl") { useWL = e.target.checked; render(); return; }
+  if (e.target.id === "sa" || e.target.id === "sb") {
+    sel[cur] = [document.getElementById("sa").value, document.getElementById("sb").value]; render();
+  }
+});
+document.getElementById("vt").addEventListener("click", e => {
+  const b = e.target.closest(".vt"); if (!b) return; view = b.dataset.v; render();
+});
+window.addEventListener("hashchange", () => { hashPool(); render(); });
+render();
+</script>
+</body>
+</html>
