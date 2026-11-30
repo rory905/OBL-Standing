@@ -78,6 +78,14 @@ td small{color:var(--mute);font-size:11px}
 .pbar.tall{height:14px;border-radius:7px}
 .wltog{display:block;padding:0 16px 12px;font-size:13px;color:var(--mute)}
 .used{margin-top:10px;font-size:12px;color:var(--mute)}
+.league{display:flex;gap:6px;margin:12px 0 4px}
+.league button{appearance:none;border:1px solid #35507a;background:transparent;color:#b8c6dd;font:600 13px inherit;font-family:inherit;padding:7px 14px;border-radius:999px;cursor:pointer}
+.league button[aria-pressed=true]{background:#fff;color:var(--navy);border-color:#fff}
+.poolhd{margin:22px 0 10px;font-size:15px;font-weight:800;letter-spacing:.02em}
+.poolhd span{font-weight:500;color:var(--mute);font-size:13px;margin-left:6px}
+.day{padding:10px 16px;background:#fafbfc;border-bottom:1px solid var(--line);font-weight:700;font-size:13px}
+.game .time .ct{display:block;font-weight:500;font-size:10px;color:var(--mute);margin-top:2px}
+.game .time em.up{color:var(--mute)}
 footer{max-width:1100px;margin:22px auto 40px;padding:0 16px;color:var(--mute);font-size:12px}
 @media(max-width:600px){h1{font-size:22px}}
 </style>
@@ -86,9 +94,10 @@ footer{max-width:1100px;margin:22px auto 40px;padding:0 16px;color:var(--mute);f
 <header>
   <div class="wrap">
     <div class="hd">
-      <div class="eyebrow">Ontario Basketball League</div>
+      <div class="eyebrow" id="eyebrow">Ontario Basketball League</div>
       <h1>U15 Boys · 2026/27</h1>
-      <div class="sub">Standings &amp; scoreboard · Pools A–H · Updated through Nov 15, 2026 · now with re-rank outlook</div>
+      <div class="sub" id="sub"></div>
+      <div class="league" id="league"><button data-l="obl" aria-pressed="true">OBL</button><button data-l="wl" aria-pressed="false">Coalition Winter League</button></div>
     </div>
     <div class="tabs" role="tablist" id="tabs"></div>
   </div>
@@ -98,12 +107,12 @@ footer{max-width:1100px;margin:22px auto 40px;padding:0 16px;color:var(--mute);f
     <button class="vt" data-v="both" aria-pressed="true">Both</button>
     <button class="vt" data-v="standings" aria-pressed="false">Standings</button>
     <button class="vt" data-v="scores" aria-pressed="false">Scoreboard</button>
-    <button class="vt" data-v="rerank" aria-pressed="false">Re-rank outlook</button>
-    <button class="vt" data-v="matchups" aria-pressed="false">Matchup odds</button>
+    <button class="vt obl-only" data-v="rerank" aria-pressed="false">Re-rank outlook</button>
+    <button class="vt obl-only" data-v="matchups" aria-pressed="false">Matchup odds</button>
   </div>
   <div id="content"></div>
 </main>
-<footer>Standings are calculated from the final scores in the OBL schedule sheet and ranked by winning percentage, then point differential, then points for (tie-break order is an assumption, not an OBA rule). The re-rank outlook is an unofficial estimate modelled on margin of victory; the OBA decides actual pool moves. PF/PA = points for/against. Snapshot of the sheet; not live.</footer>
+<footer>Standings are calculated from the final scores in the OBL schedule sheet and ranked by winning percentage, then point differential, then points for (tie-break order is an assumption, not an OBA rule). The re-rank outlook is an unofficial estimate modelled on margin of victory; the OBA decides actual pool moves. PF/PA = points for/against. Snapshot of the sheet; not live. Winter League data is from the Coalition League's U15 Boys (2012) standings and schedules as of Nov 29, 2026; ties count as half a win. Venues: BP Burlington Playground, DC Durham College Athletic &amp; Wellness Centre, GTA GTA Sportsplex, J17 J17 Sports Arena.</footer>
 
 <script>
 const W1 = (d,l,a) => ({date:d,loc:l,addr:a});
@@ -320,12 +329,76 @@ function scoresHTML(k){
   return `<section class="panel"><h2>Pool ${k} scoreboard <span>${n} games played</span></h2>${body}</section>`;
 }
 
+/* ---- Coalition League Winter League U15 Boys (2012): all games to Nov 29, 2026 7:57 PM EST ---- */
+const WL_DIVS = [{"name":"D1 Quest for the Ring","short":"D1","pools":[{"name":"A (EAST)","games":[["Sat. 11/28","10:15 AM","DC",2,"Locked In Sports - Black","Union Elite - Bam (2013)",85,60],["Sat. 11/28","10:15 AM","DC",4,"JAXX CITY ELITE - BLACK","Rising Suns - Phenom",36,67],["Sat. 11/28","11:45 AM","DC",3,"17 Ignite - Red","West Hill Warriors - Coach John",57,71],["Sat. 11/28","1:00 PM","DC",3,"Rising Suns - Phenom","Union Elite - Bam (2013)",48,52],["Sat. 11/28","1:00 PM","DC",4,"JAXX CITY ELITE - BLACK","Locked In Sports - Black",47,83],["Sat. 11/28","2:30 PM","DC",3,"SBA Premier Maragh","17 Ignite - Red",67,35],["Sat. 11/28","2:30 PM","DC",4,"Up North United ( Black )","K9 Elite White",44,51],["Sat. 11/28","2:30 PM","DC",5,"West Hill Warriors - Coach John","MUMBA ELITE - Varnan",76,58],["Sat. 11/28","5:15 PM","DC",3,"Up North United ( Black )","SBA Premier Maragh",67,66],["Sat. 11/28","5:15 PM","DC",4,"Union Elite - Mark/Al","MUMBA ELITE - Varnan",61,48],["Sat. 11/28","8:00 PM","DC",4,"K9 Elite White","Union Elite - Mark/Al",62,31]],"extra":[]},{"name":"B (WEST)","games":[["Sat. 11/28","10:15 AM","BP",3,"Wiggins Elite","KW Vipers Mannarelli",42,78],["Sat. 11/28","2:30 PM","BP",1,"Ancaster Magic","KW Vipers Mannarelli",43,64],["Sat. 11/28","2:30 PM","BP",3,"Eurostep - Luka","Wiggins Elite",74,68],["Sat. 11/28","5:15 PM","BP",1,"Eurostep - Luka","Ancaster Magic",72,29],["Sun. 11/29","1:00 PM","BP",2,"SB Elite","Toronto Triple Threat Clarke",65,68],["Sun. 11/29","1:00 PM","BP",3,"Fundamentals First Basketball","Monarchs - Krzywicki",41,87],["Sun. 11/29","3:45 PM","BP",1,"MHT Academy","Monarchs - Krzywicki",null,null],["Sun. 11/29","3:45 PM","BP",2,"SB Elite","CKATT 2012 - We>Me",null,null],["Sun. 11/29","3:45 PM","BP",3,"Toronto Triple Threat Clarke","Fundamentals First Basketball",null,null],["Sun. 11/29","6:30 PM","BP",1,"CKATT 2012 - We>Me","MHT Academy",null,null]],"extra":[]}]},{"name":"Division 2","short":"D2","pools":[{"name":"A (EAST)","games":[["Sat. 11/28","9:00 AM","DC",3,"Locked In Sports - Grey","Eastern Earthquakes Sam",45,75],["Sat. 11/28","9:00 AM","DC",4,"North Toronto Huskies - Gross","Ball4Life",38,52],["Sat. 11/28","10:15 AM","DC",3,"City Above Elite North","Code Sports Academy",53,33],["Sat. 11/28","10:15 AM","DC",5,"Up North United ( White )","Lead2greatness",67,37],["Sat. 11/28","11:45 AM","DC",4,"Ball4Life","Eastern Earthquakes Sam",69,49],["Sat. 11/28","11:45 AM","DC",5,"North Toronto Huskies - Gross","Locked In Sports - Grey",65,44],["Sat. 11/28","1:00 PM","DC",1,"Code Sports Academy","Belleville Spirits - Michell",56,85],["Sat. 11/28","1:00 PM","DC",2,"Up North United ( White )","City Above Elite North",64,60],["Sat. 11/28","1:00 PM","DC",5,"Lead2greatness","Born 2 Stand Out - Abdi",50,34],["Sat. 11/28","5:15 PM","DC",1,"Born 2 Stand Out - Abdi","Belleville Spirits - Michell",52,49]],"extra":[]},{"name":"B (WEST)","games":[["Sat. 11/28","9:00 AM","BP",1,"Top Tier - Pavao","Vaughan Panthers - Coach Curtis",56,52],["Sat. 11/28","9:00 AM","BP",2,"Ancaster Blitz - Moretuzzo","Druva Prep",36,67],["Sat. 11/28","10:15 AM","BP",1,"FIRST STEP ELITE","LIFT Basketball - Muki",40,64],["Sat. 11/28","10:15 AM","BP",2,"Kings Court Basketball","Team Sanctuary - Joey",39,42],["Sat. 11/28","11:45 AM","BP",2,"Vaughan Panthers - Coach Curtis","Druva Prep",38,51],["Sat. 11/28","11:45 AM","BP",3,"Top Tier - Pavao","Ancaster Blitz - Moretuzzo",84,46],["Sat. 11/28","1:00 PM","BP",1,"Burlington Force Camaya","FIRST STEP ELITE",80,50],["Sat. 11/28","1:00 PM","BP",3,"Blessed Sacrament Yellow Jackets -Yellow","Kings Court Basketball",59,74],["Sat. 11/28","2:30 PM","BP",2,"Team Sanctuary - Joey","LIFT Basketball - Muki",53,68],["Sat. 11/28","5:15 PM","BP",3,"Blessed Sacrament Yellow Jackets -Yellow","Burlington Force Camaya",41,102]],"extra":[]}]},{"name":"Division 3","short":"D3","pools":[{"name":"A (EAST)","games":[["Sat. 11/28","9:00 AM","DC",2,"IEM Spartans King City - Haly","Toronto Lords",36,35],["Sat. 11/28","9:00 AM","DC",5,"Next Man Up","JAXX CITY ELITE - GREEN",53,48],["Sat. 11/28","11:45 AM","DC",1,"GBA - Henry","IEM Spartans King City - Haly",49,38],["Sat. 11/28","11:45 AM","DC",2,"JAXX CITY ELITE - GREEN","Toronto Lords",34,44],["Sat. 11/28","2:30 PM","DC",1,"GBA - Henry","Next Man Up",55,47],["Sun. 11/29","9:00 AM","DC",3,"Toronto Phantoms","Roman Jets",50,75],["Sun. 11/29","11:45 AM","DC",1,"Defenders Basketball - GOLD","Toronto Phantoms",80,33],["Sun. 11/29","11:45 AM","DC",2,"JCC Warriors South","Roman Jets",49,67],["Sun. 11/29","2:30 PM","DC",2,"Defenders Basketball - GOLD","Next Man Up",80,32],["Sun. 11/29","5:15 PM","DC",5,"Next Man Up","JCC Warriors South",null,null]],"extra":[]},{"name":"B (WEST)","games":[["Sat. 11/28","9:00 AM","GTA",1,"Lightning Basketball Academy - Quincy","YASO Black",72,54],["Sat. 11/28","9:00 AM","GTA",2,"KW Vipers Thomas","LIFT Basketball - Rob",34,56],["Sat. 11/28","9:00 AM","GTA",3,"All-In U15","Burlington Force Miller",37,58],["Sat. 11/28","9:00 AM","GTA",4,"Underdog Elite","Burloak Elite Nate",42,89],["Sat. 11/28","11:45 AM","GTA",1,"KW Vipers Thomas","Lightning Basketball Academy - Quincy",32,85],["Sat. 11/28","11:45 AM","GTA",2,"LIFT Basketball - Rob","YASO Black",70,60],["Sat. 11/28","11:45 AM","GTA",3,"Burlington Force Miller","Burloak Elite Nate",66,64],["Sat. 11/28","11:45 AM","GTA",4,"All-In U15","Underdog Elite",76,35],["Sun. 11/29","1:00 PM","GTA",3,"Underground Basketball Club","YvY Elite White",null,null],["Sun. 11/29","1:00 PM","GTA",4,"GTA Mavericks","Blessed Sacrament Yellow Jackets - Black",57,41],["Sun. 11/29","5:15 PM","GTA",1,"Blessed Sacrament Yellow Jackets - Black","Underground Basketball Club",null,null],["Sun. 11/29","5:15 PM","GTA",2,"GTA Mavericks","YvY Elite White",null,null]],"extra":[]}]},{"name":"Division 4","short":"D4","pools":[{"name":"A (EAST)","games":[["Sun. 11/29","9:00 AM","DC",4,"GBA - Collington","Time 2 Hoop",55,63],["Sun. 11/29","9:00 AM","DC",5,"JCC Warriors - North Blue","Defenders Basketball - GREY",44,59],["Sun. 11/29","10:15 AM","DC",1,"Barrie Buccaneers D&K","NO LIMIT",59,56],["Sun. 11/29","10:15 AM","DC",2,"SBA Blues Scott","Barrie Royals - Team Spray",null,null],["Sun. 11/29","11:45 AM","DC",3,"GBA - Collington","M & R Basketball",71,43],["Sun. 11/29","1:00 PM","DC",1,"Defenders Basketball - GREY","Barrie Buccaneers D&K",65,59],["Sun. 11/29","1:00 PM","DC",2,"JCC Warriors - North Blue","SBA Blues Scott",56,44],["Sun. 11/29","1:00 PM","DC",4,"Time 2 Hoop","TSA - Team Teal",52,39],["Sun. 11/29","2:30 PM","DC",1,"Barrie Royals - Team Spray","NO LIMIT",51,57],["Sun. 11/29","2:30 PM","DC",3,"M & R Basketball","RedDot Basketball - Vance",32,38],["Sun. 11/29","5:15 PM","DC",4,"RedDot Basketball - Vance","TSA - Team Teal",null,null]],"extra":[]},{"name":"B (WEST)","games":[["Sat. 11/28","10:15 AM","GTA",3,"Brampton Elite","CKATT 2012 - Zippy",52,45],["Sat. 11/28","10:15 AM","GTA",4,"RWI Kings","Etobicoke Thunder - Cliff",41,56],["Sat. 11/28","1:00 PM","GTA",1,"Game6 Lions - Daniel","Nexus Wolves",59,77],["Sat. 11/28","1:00 PM","GTA",4,"London Ramblers Kaniki","Brampton Warriors - Senior",26,68],["Sat. 11/28","2:30 PM","GTA",1,"The Ball Chamber","Vaughan Panthers Coach John",49,57],["Sat. 11/28","2:30 PM","GTA",2,"ImPowerful Athletics","YASO West",38,40],["Sat. 11/28","2:30 PM","GTA",3,"RWI Kings","Brampton Elite",39,64],["Sat. 11/28","2:30 PM","GTA",4,"Etobicoke Thunder - Cliff","CKATT 2012 - Zippy",41,72],["Sat. 11/28","3:45 PM","GTA",1,"Nexus Wolves","Brampton Warriors - Senior",53,51],["Sat. 11/28","3:45 PM","GTA",2,"Game6 Lions - Daniel","London Ramblers Kaniki",49,30],["Sat. 11/28","6:30 PM","GTA",1,"ImPowerful Athletics","Vaughan Panthers Coach John",52,41],["Sat. 11/28","6:30 PM","GTA",2,"YASO West","The Ball Chamber",46,56]],"extra":[]}]},{"name":"Division 5","short":"D5","pools":[{"name":"A (EAST)","games":[["Sat. 11/28","1:00 PM","J17",1,"Motion Kings Durham","IEM Spartans Aurora - Cornwall",56,76],["Sat. 11/28","1:00 PM","J17",2,"Up Top Hoops","City Hoops",54,52],["Sat. 11/28","3:45 PM","J17",1,"IEM Spartans Aurora - Cornwall","Up Top Hoops",58,41],["Sat. 11/28","3:45 PM","J17",2,"Peterborough Power- SUMMERS","RedDot Basketball - Desmond",44,41],["Sat. 11/28","6:30 PM","J17",1,"Motion Kings Durham","Peterborough Power- SUMMERS",63,59],["Sat. 11/28","6:30 PM","J17",2,"RedDot Basketball - Desmond","City Hoops",56,51],["Sun. 11/29","9:00 AM","J17",1,"Rising Suns","JCC Warriors - North White",30,65],["Sun. 11/29","9:00 AM","J17",2,"Barrie Buccaneers - Arod","GBA - Justin",55,70],["Sun. 11/29","11:45 AM","J17",1,"GBA - Justin","JCC Warriors - North White",66,54],["Sun. 11/29","11:45 AM","J17",2,"Barrie Buccaneers - Arod","Rising Suns",81,62]],"extra":[]},{"name":"B (WEST)","games":[["Sat. 11/28","10:15 AM","GTA",1,"Ancaster Blitz - Chabot","MILTON STAGS GOLD - COLIN",27,62],["Sat. 11/28","10:15 AM","GTA",2,"Wynn Basketball","Maple Basketball",60,40],["Sat. 11/28","1:00 PM","GTA",2,"Wynn Basketball","Ancaster Blitz - Chabot",67,45],["Sat. 11/28","1:00 PM","GTA",3,"Maple Basketball","MILTON STAGS GOLD - COLIN",56,64],["Sun. 11/29","11:45 AM","GTA",4,"Niagara Splash Basketball #1","Monarchs - Antonio**",28,40],["Sun. 11/29","1:00 PM","GTA",1,"Halton Hills United","Sauga City Kings",52,42],["Sun. 11/29","3:45 PM","GTA",1,"Built On Ambition","Niagara Splash Basketball #1",83,21],["Sun. 11/29","3:45 PM","GTA",3,"PDM Gold","Monarchs - Antonio**",39,61],["Sun. 11/29","3:45 PM","GTA",4,"Halton Hills United","KW Vipers Allen",null,null],["Sun. 11/29","6:30 PM","GTA",1,"KW Vipers Allen","PDM Gold",null,null],["Sun. 11/29","6:30 PM","GTA",3,"Sauga City Kings","Built On Ambition",null,null]],"extra":[]}]},{"name":"Division 6","short":"D6","pools":[{"name":"A (EAST)","games":[["Sat. 11/28","2:30 PM","DC",2,"MUMBA ELITE - Noori","Collingwood Trailblazers",52,22],["Sat. 11/28","3:45 PM","DC",1,"North Toronto Huskies - Hough","TSA TEAM BLACK McPherson",48,41],["Sat. 11/28","3:45 PM","DC",2,"Oshawa Commanders","Momentum - Trey",25,52],["Sat. 11/28","3:45 PM","DC",5,"Gladiators - Coach Wally/Daniel","Born 2 Stand Out - Mohamad",36,36],["Sat. 11/28","5:15 PM","DC",2,"YNBA Avengers Blue","MUMBA ELITE - Noori",3,56],["Sat. 11/28","5:15 PM","DC",5,"IEM Spartans East Gwillimbury - Medina","Belleville Spirits - Meeks",43,51],["Sat. 11/28","6:30 PM","DC",3,"Momentum - Trey","Collingwood Trailblazers",49,30],["Sat. 11/28","6:30 PM","DC",5,"TSA TEAM BLACK McPherson","Born 2 Stand Out - Mohamad",null,null],["Sat. 11/28","8:00 PM","DC",2,"Oshawa Commanders","YNBA Avengers Blue",31,53],["Sat. 11/28","8:00 PM","DC",3,"Belleville Spirits - Meeks","Gladiators - Coach Wally/Daniel",34,47],["Sat. 11/28","8:00 PM","DC",5,"IEM Spartans East Gwillimbury - Medina","North Toronto Huskies - Hough",null,null]],"extra":["Homenetment Toronto"]},{"name":"B (WEST)","games":[["Sat. 11/28","3:45 PM","GTA",3,"Eagles Basketball Club","Clutch Points",58,63],["Sat. 11/28","3:45 PM","GTA",4,"Druva Prep Blue","Oakville Panthers",52,65],["Sat. 11/28","5:15 PM","GTA",1,"Monarchs - Stewart","Toronto Triple Threat Jakovic",29,44],["Sat. 11/28","5:15 PM","GTA",2,"Brampton Warriors - Reolalas","United Elite Basketball Club - Tommy",37,45],["Sat. 11/28","5:15 PM","GTA",3,"MILTON STAGS WHITE - MIKE R","Burloak Elite Devon",41,43],["Sat. 11/28","5:15 PM","GTA",4,"Top Tier - Johnson","Peel Outlaws- Bryan",65,41],["Sat. 11/28","6:30 PM","GTA",3,"Druva Prep Blue","Eagles Basketball Club",51,50],["Sat. 11/28","6:30 PM","GTA",4,"Oakville Panthers","Clutch Points",60,56],["Sat. 11/28","8:00 PM","GTA",1,"MILTON STAGS WHITE - MIKE R","Top Tier - Johnson",77,78],["Sat. 11/28","8:00 PM","GTA",2,"Burloak Elite Devon","Peel Outlaws- Bryan",49,54],["Sat. 11/28","8:00 PM","GTA",3,"Brampton Warriors - Reolalas","Toronto Triple Threat Jakovic",39,63],["Sat. 11/28","8:00 PM","GTA",4,"United Elite Basketball Club - Tommy","Monarchs - Stewart",60,42]],"extra":[]}]},{"name":"Division 7","short":"D7","pools":[{"name":"A","games":[["Sun. 11/29","10:15 AM","J17",1,"IEM Spartans Bradford - Marghetis","CBA",49,28],["Sun. 11/29","1:00 PM","J17",1,"Eurostep - Jadranko","Northern Kings - Abrams",61,59],["Sun. 11/29","1:00 PM","J17",2,"CBA","Kid Ballers",70,65],["Sun. 11/29","2:30 PM","J17",1,"SBA Blues Arthurs","Momentum - Cobey",52,37],["Sun. 11/29","2:30 PM","J17",2,"Thornhill Thunder - Blue","The North Basketball",75,20],["Sun. 11/29","3:45 PM","J17",1,"IEM Spartans Bradford - Marghetis","SBA Blues Academy",null,null],["Sun. 11/29","3:45 PM","J17",2,"MUMBA ELITE - Gutierrez","Eurostep - Jadranko",null,null],["Sun. 11/29","5:15 PM","J17",1,"Momentum - Cobey","Northern Kings - Abrams",null,null],["Sun. 11/29","5:15 PM","J17",2,"Kid Ballers","The North Basketball",null,null],["Sun. 11/29","6:30 PM","J17",1,"MUMBA ELITE - Gutierrez","SBA Blues Arthurs",null,null],["Sun. 11/29","6:30 PM","J17",2,"SBA Blues Academy","Thornhill Thunder - Blue",null,null]],"extra":[]},{"name":"B","games":[["Sat. 11/28","3:45 PM","BP",2,"Golden Eagles Academy","Oakville Venom",52,44],["Sat. 11/28","3:45 PM","BP",3,"AEG","Ruff Ryderz Basketball",36,54],["Sat. 11/28","6:30 PM","BP",1,"AEG","Golden Eagles Academy",55,34],["Sat. 11/28","6:30 PM","BP",3,"Ruff Ryderz Basketball","Oakville Venom",99,50],["Sun. 11/29","9:00 AM","GTA",1,"Game6 Lions - Baldeep","Eurostep - Carl",29,66],["Sun. 11/29","9:00 AM","GTA",2,"K9 Elite Black","Lightning Basketball Academy - Bryan",51,40],["Sun. 11/29","11:45 AM","GTA",1,"Hamilton Celtics","Eurostep - Carl",74,29],["Sun. 11/29","11:45 AM","GTA",2,"K9 Elite Black","Niagara Splash Basketball #2",70,29],["Sun. 11/29","11:45 AM","GTA",3,"Lightning Basketball Academy - Bryan","Game6 Lions - Baldeep",48,46],["Sun. 11/29","5:15 PM","GTA",3,"Niagara Splash Basketball #2","Hamilton Celtics",null,null]],"extra":[]}]}];
+const WL_VENUES = {BP:"Burlington Playground", DC:"Durham College Athletic & Wellness Centre", GTA:"GTA Sportsplex", J17:"J17 Sports Arena"};
+let league = "obl", wlDiv = 0;
+function wlStandings(pool){
+  const t = {};
+  const get = n => t[n] || (t[n] = {n, w:0, l:0, t:0, pf:0, pa:0});
+  pool.extra.forEach(get);
+  pool.games.forEach(([d,tm,v,c,a,h,sa,sh]) => {
+    const A = get(a), H = get(h);
+    if (sa === null) return;
+    A.pf += sa; A.pa += sh; H.pf += sh; H.pa += sa;
+    if (sa > sh) { A.w++; H.l++; } else if (sh > sa) { H.w++; A.l++; } else { A.t++; H.t++; }
+  });
+  return Object.values(t).map(x => { const gp = x.w+x.l+x.t; return {...x, gp, pct: gp ? (x.w+0.5*x.t)/gp : 0, diff: x.pf-x.pa}; })
+    .sort((a,b) => b.pct-a.pct || b.diff-a.diff || b.pf-a.pf || a.n.localeCompare(b.n));
+}
+function wlStandingsHTML(pool){
+  const list = wlStandings(pool), hasT = list.some(x => x.t);
+  const rows = list.map((x,i) => `<tr class="${i===0&&x.gp?'lead':''}"><td>${i+1}</td><td class="team">${esc(x.n)}</td><td>${x.gp}</td><td>${x.w}</td><td>${x.l}</td>${hasT?`<td>${x.t}</td>`:''}
+    <td class="pct">${x.gp?fmtPct(x.pct):'–'}</td><td>${x.pf}</td><td>${x.pa}</td><td class="${x.diff>0?'pos':x.diff<0?'neg':''}">${x.gp?sgn(x.diff):'–'}</td></tr>`).join("");
+  return `<section class="panel"><h2>Standings <span>${list.length} teams</span></h2><div class="scroll"><table><thead><tr><th>#</th><th class="team">Team</th><th>GP</th><th>W</th><th>L</th>${hasT?'<th>T</th>':''}<th>PCT</th><th>PF</th><th>PA</th><th>DIFF</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+}
+function wlScoresHTML(pool){
+  const days = [...new Set(pool.games.map(g => g[0]))];
+  const body = days.map(day => `<div class="day">${esc(day.replace('Sat.','Saturday').replace('Sun.','Sunday'))}</div>` +
+    pool.games.filter(g => g[0]===day).map(([d,tm,v,c,a,h,sa,sh]) => {
+      const played = sa !== null;
+      const cls = (x,y) => !played ? '' : x>y ? 'w' : x<y ? 'l' : '';
+      return `<div class="game"><div class="time">${tm}<em class="${played?'':'up'}">${played?'Final':'Not posted'}</em><span class="ct">${v} · Ct ${c}</span></div><div>
+        <div class="row ${cls(sa,sh)}"><span class="n">${esc(a)}</span><span class="s">${played?sa:''}</span></div>
+        <div class="row ${cls(sh,sa)}"><span class="n">${esc(h)}</span><span class="s">${played?sh:''}</span></div></div></div>`; }).join("")).join("");
+  const n = pool.games.filter(g => g[6] !== null).length;
+  return `<section class="panel"><h2>Scoreboard <span>${n} of ${pool.games.length} games played</span></h2>${body}</section>`;
+}
+function wlHTML(){
+  const d = WL_DIVS[wlDiv];
+  return d.pools.map(p => {
+    const parts = [];
+    if (view !== "scores") parts.push(wlStandingsHTML(p));
+    if (view !== "standings") parts.push(wlScoresHTML(p));
+    return `<div class="poolhd">${esc(d.name)} <span>Pool ${esc(p.name)}</span></div><div class="grid ${view==='both'?'both':''}">${parts.join("")}</div>`;
+  }).join("");
+}
 let cur = "A", view = "both";
 try { cur = localStorage.getItem("obl-pool") || "A"; if (!POOLS[cur]) cur = "A"; } catch(e){}
-function hashPool(){ const h = location.hash.replace("#pool-","").toUpperCase(); if (POOLS[h]) cur = h; }
+function hashPool(){
+  const raw = location.hash.replace("#","").toLowerCase();
+  const m = raw.match(/^wl-d(\d)$/);
+  if (m) { const i = WL_DIVS.findIndex(d => d.short.toLowerCase() === "d"+m[1]); if (i >= 0) { league = "wl"; wlDiv = i; return; } }
+  if (raw === "wl") { league = "wl"; return; }
+  const h = raw.replace("pool-","").toUpperCase(); if (raw.startsWith("pool-") && POOLS[h]) { cur = h; league = "obl"; }
+}
 hashPool();
 
 function render(){
+  document.querySelectorAll("#league button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === league));
+  document.getElementById("eyebrow").textContent = league === "wl" ? "The Coalition League · Toronto" : "Ontario Basketball League";
+  document.getElementById("sub").innerHTML = league === "wl"
+    ? "Winter League U15 Boys (2012) · Divisions D1–D7 · Results through Nov 29, 2026"
+    : "Standings &amp; scoreboard · Pools A–H · Updated through Nov 15, 2026 · now with re-rank outlook";
+  document.querySelectorAll(".obl-only").forEach(b => b.style.display = league === "wl" ? "none" : "");
+  if (league === "wl" && (view === "rerank" || view === "matchups")) view = "both";
+  if (league === "wl") {
+    document.getElementById("tabs").innerHTML = WL_DIVS.map((d,i) =>
+      `<button class="tab" role="tab" aria-selected="${i===wlDiv}" data-i="${i}">${esc(d.short === "D1" ? "D1 Quest for the Ring" : d.name)}</button>`).join("");
+    document.getElementById("content").innerHTML = wlHTML();
+    document.querySelectorAll(".vt").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === view));
+    return;
+  }
   document.getElementById("tabs").innerHTML = Object.keys(POOLS).map(k =>
     `<button class="tab" role="tab" aria-selected="${k===cur}" data-k="${k}">Pool ${k}</button>`).join("");
   const parts = [];
@@ -340,6 +413,7 @@ function render(){
 }
 document.getElementById("tabs").addEventListener("click", e => {
   const b = e.target.closest(".tab"); if (!b) return;
+  if (league === "wl") { wlDiv = +b.dataset.i; location.hash = "wl-" + WL_DIVS[wlDiv].short.toLowerCase(); render(); return; }
   cur = b.dataset.k; try { localStorage.setItem("obl-pool", cur); } catch(e){}
   location.hash = "pool-" + cur.toLowerCase(); render();
 });
@@ -348,6 +422,10 @@ document.getElementById("content").addEventListener("change", e => {
   if (e.target.id === "sa" || e.target.id === "sb") {
     sel[cur] = [document.getElementById("sa").value, document.getElementById("sb").value]; render();
   }
+});
+document.getElementById("league").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; league = b.dataset.l;
+  location.hash = league === "wl" ? "wl-" + WL_DIVS[wlDiv].short.toLowerCase() : "pool-" + cur.toLowerCase(); render();
 });
 document.getElementById("vt").addEventListener("click", e => {
   const b = e.target.closest(".vt"); if (!b) return; view = b.dataset.v; render();
